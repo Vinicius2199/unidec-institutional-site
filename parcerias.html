@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIDEC - Parcerias</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to bottom, #f5f5f5, #ddd);
+      font-family: 'Orbitron', sans-serif;
+      color: #222;
+      padding-top: 100px;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: white;
+      z-index: 1000;
+      text-align: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .logo {
+      width: 160px;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 25px;
+      margin-top: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #222;
+      font-weight: bold;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: #990000;
+    }
+
+    .idiomas {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
+
+    .idiomas img {
+      width: 24px;
+      margin-left: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .idiomas img:hover {
+      transform: scale(1.1);
+    }
+
+    .conteudo {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .titulo-pagina {
+      font-size: 26px;
+      color: #990000;
+      margin-bottom: 30px;
+      border-bottom: 2px solid #990000;
+      padding-bottom: 5px;
+    }
+
+    .parceiros-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      align-items: start;
+      justify-items: center;
+    }
+
+    .parceiro {
+      background-color: #fff;
+      border: 2px solid #ddd;
+      border-top: 3px solid #990000;
+      border-bottom: 3px solid #990000;
+      padding: 15px;
+      width: 100%;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .parceiro:hover {
+      transform: scale(1.03);
+    }
+
+    .parceiro img {
+      width: 150px;
+      height: 80px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .parceiro span {
+      display: block;
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .descricao-empresa {
+      display: none;
+      font-size: 13px;
+      color: #444;
+      background-color: #f9f9f9;
+      border-top: 1px solid #ccc;
+      padding: 10px;
+      margin-top: 10px;
+      text-align: left;
+    }
+
+    .parceiro.ativo .descricao-empresa {
+      display: block;
+    }
+
+    footer {
+      background-color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      color: #888;
+      border-top: 1px solid #ccc;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo unidec.jpg" alt="Logo UNIDEC" class="logo">
+    <div class="idiomas">
+      <img src="https://flagcdn.com/w40/br.png" alt="Português" onclick="traduzir('pt')" title="Português">
+      <img src="https://flagcdn.com/w40/us.png" alt="English" onclick="traduzir('en')" title="English">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-en="Company" data-pt="Empresa">Empresa</a></li>
+        <li><a href="atuacao.html" data-en="Services" data-pt="Atuação">Atuação</a></li>
+        <li><a href="projetos.html" data-en="Projects" data-pt="Projetos">Projetos</a></li>
+        <li><a href="funcionarios.html" data-en="Team" data-pt="Funcionários">Funcionários</a></li>
+        <li><a href="parcerias.html" class="active" data-en="Partners" data-pt="Parcerias">Parcerias</a></li>
+        <li><a href="contato.html" data-en="Contact" data-pt="Contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <h1 class="titulo-pagina" data-en="PARTNER COMPANIES" data-pt="EMPRESAS PARCEIRAS">EMPRESAS PARCEIRAS</h1>
+    <div class="parceiros-container">
+      <div class="parceiro" onclick="mostrarInfo(this)">
+        <img src="logo audi.jpg" alt="Empresa 1">
+        <span data-en="Alfa Construction" data-pt="Construtora Alfa">Construtora Alfa</span>
+        <div class="descricao-empresa">
+          <p><strong>Descrição:</strong> Empresa especializada em engenharia automotiva e tecnologias inovadoras no setor automotivo.</p>
+        </div>
+      </div>
+
+      <div class="parceiro" onclick="mostrarInfo(this)">
+        <img src="itambe.png" alt="Empresa 2">
+        <span data-en="Beta Engineering" data-pt="Engenharia Beta">Engenharia Beta</span>
+        <div class="descricao-empresa">
+          <p><strong>Descrição:</strong> Fornecedora de materiais de construção, com foco em cimento e agregados. Parceira em obras de infraestrutura.</p>
+        </div>
+      </div>
+
+      <div class="parceiro" onclick="mostrarInfo(this)">
+        <img src="ecocataratas.png" alt="Empresa 3">
+        <span data-en="Delta Group" data-pt="Grupo Delta">Grupo Delta</span>
+        <div class="descricao-empresa">
+          <p><strong>Descrição:</strong> Grupo que atua no setor de transporte e logística sustentável. Reconhecido pelo compromisso ambiental.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p id="rodape">2025 UNIDEC - Engenharia Consultiva</p>
+  </footer>
+
+  <script>
+    function traduzir(idioma) {
+      const elementos = document.querySelectorAll('[data-en][data-pt]');
+      elementos.forEach(el => {
+        el.textContent = el.getAttribute(`data-${idioma}`);
+      });
+      document.getElementById('rodape').textContent =
+        idioma === 'en' ? '2025 UNIDEC - Consulting Engineering' : '2025 UNIDEC - Engenharia Consultiva';
+    }
+
+    function mostrarInfo(elemento) {
+      elemento.classList.toggle('ativo');
+    }
+  </script>
+</body>
+</html>

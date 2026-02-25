@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIDEC - Atuação</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    .idiomas {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
+
+    .idiomas img {
+      width: 24px;
+      margin-left: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .idiomas img:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo unidec.jpg" alt="Logo UNIDEC" class="logo">
+    <div class="idiomas">
+      <img src="https://flagcdn.com/w40/br.png" alt="Português" onclick="traduzir('pt')" title="Português">
+      <img src="https://flagcdn.com/w40/us.png" alt="English" onclick="traduzir('en')" title="English">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-en="Company" data-pt="Empresa">Empresa</a></li>
+        <li><a href="atuacao.html" class="active" data-en="Services" data-pt="Atuação">Atuação</a></li>
+        <li><a href="projetos.html" data-en="Projects" data-pt="Projetos">Projetos</a></li>
+        <li><a href="funcionarios.html" data-en="Team" data-pt="Funcionários">Funcionários</a></li>
+        <li><a href="parcerias.html" data-en="Partners" data-pt="Parcerias">Parcerias</a></li>
+        <li><a href="contato.html" data-en="Contact" data-pt="Contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <h1 class="titulo-pagina" data-en="OUR SERVICES" data-pt="ATUAÇÃO">ATUAÇÃO</h1>
+
+    <div class="bloco">
+      <h2 data-en="Technical, Economic and Environmental Feasibility Studies" data-pt="ESTUDOS DE VIABILIDADE TÉCNICA, ECONÔMICA E AMBIENTAL">ESTUDOS DE VIABILIDADE TÉCNICA, ECONÔMICA E AMBIENTAL</h2>
+      <ul>
+        <li data-en="Demand studies." data-pt="Estudos de demanda;">Estudos de demanda;</li>
+        <li data-en="Environmental studies: RAP, EIA – RIMA, PBA." data-pt="Estudos ambientais: RAP, EIA – RIMA, PBA;">Estudos ambientais: RAP, EIA – RIMA, PBA;</li>
+        <li data-en="Investment estimates for projects, construction, assembly and operation." data-pt="Estimativa de investimento para os projetos, construção, montagem e operação;">Estimativa de investimento para os projetos, construção, montagem e operação;</li>
+        <li data-en="Revenue, benefit and profitability evaluation." data-pt="Avaliação de receitas, benefícios e rentabilidade.">Avaliação de receitas, benefícios e rentabilidade.</li>
+      </ul>
+    </div>
+
+    <div class="bloco">
+      <h2 data-en="Supervision and Quality Control" data-pt="SUPERVISÃO E CONTROLE DE QUALIDADE">SUPERVISÃO E CONTROLE DE QUALIDADE</h2>
+      <ul>
+        <li data-en="Project compliance and interface." data-pt="Conformidade e interface de projetos;">Conformidade e interface de projetos;</li>
+        <li data-en="Quality control of materials and services." data-pt="Controle de qualidade dos materiais e serviços;">Controle de qualidade dos materiais e serviços;</li>
+        <li data-en="Personnel and equipment management." data-pt="Gestão de pessoal e equipamentos;">Gestão de pessoal e equipamentos;</li>
+        <li data-en="Physical and financial schedule control." data-pt="Controle de cronogramas físico e financeiro;">Controle de cronogramas físico e financeiro;</li>
+        <li data-en="Monitoring and control reports." data-pt="Relatório de acompanhamento e controle;">Relatório de acompanhamento e controle.</li>
+      </ul>
+    </div>
+
+    <div class="bloco">
+      <h2 data-en="Project and Construction Management" data-pt="GERENCIAMENTO DE PROJETOS E DE OBRAS">GERENCIAMENTO DE PROJETOS E DE OBRAS</h2>
+      <ul>
+        <li data-en="General coordination of processes." data-pt="Coordenação geral dos processos;">Coordenação geral dos processos;</li>
+        <li data-en="Integration of technical teams." data-pt="Integração de equipes técnicas;">Integração de equipes técnicas;</li>
+        <li data-en="Technical and logistical support for execution." data-pt="Apoio técnico e logístico a execução;">Apoio técnico e logístico a execução;</li>
+        <li data-en="Performance reports." data-pt="Relatórios de desempenho;">Relatórios de desempenho;</li>
+        <li data-en="Execution according to contracted scope." data-pt="Execução conforme escopo contratado;">Execução conforme escopo contratado.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <p id="rodape">2025 UNIDEC - Engenharia Consultiva</p>
+  </footer>
+
+  <script>
+    function traduzir(idioma) {
+      const elementos = document.querySelectorAll('[data-en][data-pt]');
+      elementos.forEach(el => {
+        el.textContent = el.getAttribute(`data-${idioma}`);
+      });
+      document.getElementById('rodape').textContent =
+        idioma === 'en' ? '2025 UNIDEC - Consulting Engineering' : '2025 UNIDEC - Engenharia Consultiva';
+    }
+  </script>
+</body>
+</html>

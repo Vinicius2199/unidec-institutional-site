@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIDEC - Engenharia Consultiva</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    .idiomas {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
+
+    .idiomas img {
+      width: 24px;
+      margin-left: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .idiomas img:hover {
+      transform: scale(1.1);
+    }
+
+    .intro h1 {
+      font-size: 32px;
+      color: #000;
+      margin-bottom: 10px;
+    }
+
+    .intro h1 span {
+      color: #990000;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      max-width: 960px;
+      margin: 30px auto;
+    }
+
+    .grid-item {
+      padding: 30px 20px;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      background-color: #333;
+      transition: transform 0.3s;
+      text-decoration: none;
+    }
+
+    .grid-item.red {
+      background-color: #800000;
+    }
+
+    .grid-item:hover {
+      transform: scale(1.03);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo unidec.jpg" alt="Logo UNIDEC" class="logo">
+    <div class="idiomas">
+      <img src="https://flagcdn.com/w40/br.png" alt="Português" onclick="traduzir('pt')" title="Português">
+      <img src="https://flagcdn.com/w40/us.png" alt="English" onclick="traduzir('en')" title="English">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active" data-en="Company" data-pt="Empresa">Empresa</a></li>
+        <li><a href="atuacao.html" data-en="Services" data-pt="Atuação">Atuação</a></li>
+        <li><a href="projetos.html" data-en="Projects" data-pt="Projetos">Projetos</a></li>
+        <li><a href="funcionarios.html" data-en="Team" data-pt="Funcionários">Funcionários</a></li>
+        <li><a href="parcerias.html" data-en="Partners" data-pt="Parcerias">Parcerias</a></li>
+        <li><a href="contato.html" data-en="Contact" data-pt="Contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <section class="intro">
+      <h1><span id="titulo">ENGENHARIA <span id="subtitulo" style="color: #990000;">CONSULTIVA</span></span></h1>
+      <div class="grid-container">
+        <a href="atuacao.html" class="grid-item" data-en="Pre-Investment Studies" data-pt="ESTUDOS DE PRÉ-INVESTIMENTO">ESTUDOS DE PRÉ-INVESTIMENTO</a>
+        <a href="atuacao.html" class="grid-item red" data-en="Technical, Economic and Environmental Feasibility" data-pt="VIABILIDADE TÉCNICA, ECONÔMICA E AMBIENTAL">VIABILIDADE TÉCNICA, ECONÔMICA E AMBIENTAL</a>
+        <a href="atuacao.html" class="grid-item" data-en="Basic and Executive Projects" data-pt="PROJETO BÁSICO E EXECUTIVO">PROJETO BÁSICO E EXECUTIVO</a>
+        <a href="atuacao.html" class="grid-item red" data-en="Supervision and Quality Control" data-pt="SUPERVISÃO E CONTROLE DE QUALIDADE">SUPERVISÃO E CONTROLE DE QUALIDADE</a>
+        <a href="atuacao.html" class="grid-item" data-en="Inspection and Advisory" data-pt="FISCALIZAÇÃO E ASSESSORIA">FISCALIZAÇÃO E ASSESSORIA</a>
+        <a href="atuacao.html" class="grid-item red" data-en="Project and Construction Management" data-pt="GERENCIAMENTO DE PROJETOS E OBRAS">GERENCIAMENTO DE PROJETOS E OBRAS</a>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer>
+    <p id="rodape">2025 UNIDEC - Engenharia Consultiva</p>
+  </footer>
+
+  <script>
+    function traduzir(idioma) {
+      const elementos = document.querySelectorAll('[data-en][data-pt]');
+      elementos.forEach(el => {
+        el.textContent = el.getAttribute(`data-${idioma}`);
+      });
+
+      document.getElementById('rodape').textContent =
+        idioma === 'en' ? '2025 UNIDEC - Consulting Engineering' : '2025 UNIDEC - Engenharia Consultiva';
+
+      document.getElementById('subtitulo').textContent =
+        idioma === 'en' ? 'CONSULTING' : 'CONSULTIVA';
+    }
+  </script>
+</body>
+</html>

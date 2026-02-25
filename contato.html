@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIDEC - Contato</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    .idiomas {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
+
+    .idiomas img {
+      width: 24px;
+      margin-left: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .idiomas img:hover {
+      transform: scale(1.1);
+    }
+
+    .conteudo-contato {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+      align-items: flex-start;
+    }
+
+    .imagem-contato {
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .imagem-contato img {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    .formulario-contato {
+      flex: 1;
+      min-width: 300px;
+      max-width: 400px;
+      background-color: #fff;
+      border-top: 3px solid #990000;
+      border-bottom: 3px solid #990000;
+      padding: 30px;
+    }
+
+    .formulario-contato label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .formulario-contato input,
+    .formulario-contato textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-family: inherit;
+    }
+
+    .formulario-contato button {
+      background-color: #990000;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .formulario-contato button:hover {
+      background-color: #660000;
+    }
+
+    .videos-contato {
+      flex: 1;
+      max-width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .videos-contato video {
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    .info-contato {
+      margin-top: 50px;
+      text-align: center;
+      color: #444;
+    }
+
+    .info-contato p {
+      margin-bottom: 5px;
+    }
+
+    .contatos-adicionais {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo unidec.jpg" alt="Logo UNIDEC" class="logo">
+    <div class="idiomas">
+      <img src="https://flagcdn.com/w40/br.png" alt="Português" onclick="traduzir('pt')" title="Português">
+      <img src="https://flagcdn.com/w40/us.png" alt="English" onclick="traduzir('en')" title="English">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-en="Company" data-pt="Empresa">Empresa</a></li>
+        <li><a href="atuacao.html" data-en="Services" data-pt="Atuação">Atuação</a></li>
+        <li><a href="projetos.html" data-en="Projects" data-pt="Projetos">Projetos</a></li>
+        <li><a href="funcionarios.html" data-en="Team" data-pt="Funcionários">Funcionários</a></li>
+        <li><a href="parcerias.html" data-en="Partners" data-pt="Parcerias">Parcerias</a></li>
+        <li><a href="contato.html" class="active" data-en="Contact" data-pt="Contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <h1 class="titulo-pagina" data-en="CONTACT US" data-pt="FALE CONOSCO">FALE CONOSCO</h1>
+
+    <div class="conteudo-contato">
+      <div class="imagem-contato">
+        <img src="Sede Unidec.PNG" alt="Imagem de contato UNIDEC">
+      </div>
+
+      <form class="formulario-contato">
+        <label for="nome" data-en="Name:" data-pt="Nome:">Nome:</label>
+        <input type="text" id="nome" name="nome" required>
+
+        <label for="email" data-en="E-mail:" data-pt="E-mail:">E-mail:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="mensagem" data-en="Message:" data-pt="Mensagem:">Mensagem:</label>
+        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+        <button type="submit" data-en="Send" data-pt="Enviar">Enviar</button>
+      </form>
+
+      <div class="videos-contato">
+        <video controls>
+          <source src="video1.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo.
+        </video>
+        <video controls>
+          <source src="video2.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo.
+        </video>
+      </div>
+    </div>
+
+    <div class="info-contato">
+      <p data-en="Address: Rua Exemplo, 123 - Centro, Cidade - UF" data-pt="Endereço: rua fagundes varela, 2101 - bacacheri - curitiba/pr">
+        Endereço: rua fagundes varela, 2101 - bacacheri - curitiba/pr
+      </p>
+      <p data-en="Phone: (00) 1234-5678" data-pt="Telefone: (00) 1234-5678">Telefone: (00) 1234-5678</p>
+      <p data-en="E-mail: contato@unidec.com.br" data-pt="E-mail: contato@unidec.com.br">E-mail: contato@unidec.com.br</p>
+
+      <div class="contatos-adicionais">
+        <div>
+          <p><strong>ENGENHARIA:</strong><br><a href="mailto:engenharia@unidec.com.br">engenharia@unidec.com.br</a></p>
+          <p><strong>ADMINISTRAÇÃO:</strong><br><a href="mailto:administracao@unidec.com.br">administracao@unidec.com.br</a></p>
+        </div>
+        <div>
+          <p><strong>NOVOS SERVIÇOS:</strong><br><a href="mailto:desenvolvimento@unidec.com.br">desenvolvimento@unidec.com.br</a></p>
+          <p><strong>TRABALHE CONOSCO:</strong><br><a href="mailto:rh@unidec.com.br">rh@unidec.com.br</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p id="rodape">2025 UNIDEC - Engenharia Consultiva</p>
+  </footer>
+
+  <script>
+    function traduzir(idioma) {
+      const elementos = document.querySelectorAll('[data-en][data-pt]');
+      elementos.forEach(el => {
+        el.textContent = el.getAttribute(`data-${idioma}`);
+      });
+      document.getElementById('rodape').textContent =
+        idioma === 'en' ? '2025 UNIDEC - Consulting Engineering' : '2025 UNIDEC - Engenharia Consultiva';
+    }
+  </script>
+</body>
+</html>

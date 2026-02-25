@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNIDEC - Projetos</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+  <style>
+    .idiomas {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+    }
+
+    .idiomas img {
+      width: 24px;
+      margin-left: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .idiomas img:hover {
+      transform: scale(1.1);
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .galeria-item {
+      position: relative;
+      overflow: hidden;
+      border-top: 3px solid #990000;
+      border-bottom: 3px solid #990000;
+    }
+
+    .galeria-item img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.3s ease;
+      display: block;
+    }
+
+    .galeria-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .descricao {
+      position: absolute;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .galeria-item:hover .descricao {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo unidec.jpg" alt="Logo UNIDEC" class="logo">
+    <div class="idiomas">
+      <img src="https://flagcdn.com/w40/br.png" alt="Português" onclick="traduzir('pt')" title="Português">
+      <img src="https://flagcdn.com/w40/us.png" alt="English" onclick="traduzir('en')" title="English">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" data-en="Company" data-pt="Empresa">Empresa</a></li>
+        <li><a href="atuacao.html" data-en="Services" data-pt="Atuação">Atuação</a></li>
+        <li><a href="projetos.html" class="active" data-en="Projects" data-pt="Projetos">Projetos</a></li>
+        <li><a href="funcionarios.html" data-en="Team" data-pt="Funcionários">Funcionários</a></li>
+        <li><a href="parcerias.html" data-en="Partners" data-pt="Parcerias">Parcerias</a></li>
+        <li><a href="contato.html" data-en="Contact" data-pt="Contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <h1 class="titulo-pagina" data-en="COMPLETED PROJECTS" data-pt="PROJETOS REALIZADOS">PROJETOS REALIZADOS</h1>
+    <div class="galeria">
+      <div class="galeria-item">
+        <img src="https://via.placeholder.com/400x250?text=Projeto+1" alt="Projeto 1">
+        <div class="descricao" data-en="Steel structure expansion - 2023" data-pt="Ampliação de estrutura metálica - 2023">Ampliação de estrutura metálica - 2023</div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://via.placeholder.com/400x250?text=Projeto+2" alt="Projeto 2">
+        <div class="descricao" data-en="Road infrastructure - West Zone" data-pt="Infraestrutura viária - Zona Oeste">Infraestrutura viária - Zona Oeste</div>
+      </div>
+      <div class="galeria-item">
+        <img src="https://via.placeholder.com/400x250?text=Projeto+3" alt="Projeto 3">
+        <div class="descricao" data-en="Storm drainage - Industrial Complex" data-pt="Execução de drenagem pluvial - Polo Industrial">Execução de drenagem pluvial - Polo Industrial</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p id="rodape">2025 UNIDEC - Engenharia Consultiva</p>
+  </footer>
+
+  <script>
+    function traduzir(idioma) {
+      const elementos = document.querySelectorAll('[data-en][data-pt]');
+      elementos.forEach(el => {
+        el.textContent = el.getAttribute(`data-${idioma}`);
+      });
+      document.getElementById('rodape').textContent =
+        idioma === 'en' ? '2025 UNIDEC - Consulting Engineering' : '2025 UNIDEC - Engenharia Consultiva';
+    }
+  </script>
+</body>
+</html>
